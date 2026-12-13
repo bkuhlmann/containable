@@ -2,6 +2,7 @@
 
 require "containable/builder"
 require "containable/register"
+require "containable/registers/overrider"
 require "containable/resolver"
 
 # Main namespace.
