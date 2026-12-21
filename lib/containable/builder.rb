@@ -9,8 +9,8 @@ module Containable
       super()
 
       @dependencies = dependencies
-      @register = register.new dependencies
-      @resolver = resolver.new dependencies
+      @register = register.new dependencies, **register.keywords
+      @resolver = resolver.new dependencies, **resolver.keywords
 
       private_methods.grep(/\A(define)_/).sort.each { |method| __send__ method }
 
