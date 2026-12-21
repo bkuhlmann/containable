@@ -3,14 +3,13 @@
 require "concurrent/hash"
 
 module Containable
-  # :reek:TooManyInstanceVariables
   # Registers dependencies for future evaluation.
-  class Register
+  class Register < Base
     SEPARATOR = "."
     DIRECTIVES = %i[cache fresh].freeze
 
-    def initialize dependencies = Concurrent::Hash.new, separator: SEPARATOR, directives: DIRECTIVES
-      @dependencies = dependencies
+    def initialize *, separator: SEPARATOR, directives: DIRECTIVES
+      super(*)
       @separator = separator
       @directives = directives
       @keys = []
@@ -46,7 +45,7 @@ module Containable
 
     protected
 
-    attr_reader :dependencies, :separator, :directives
+    attr_reader :separator, :directives
 
     attr_accessor :keys, :depth
 

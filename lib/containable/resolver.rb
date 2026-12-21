@@ -4,11 +4,7 @@ require "concurrent/hash"
 
 module Containable
   # Resolves previously registered dependencies.
-  class Resolver
-    def initialize dependencies = Concurrent::Hash.new
-      @dependencies = dependencies
-    end
-
+  class Resolver < Base
     def call key
       tuple = fetch key
       value, as = tuple
@@ -19,8 +15,6 @@ module Containable
     end
 
     protected
-
-    attr_reader :dependencies
 
     def fetch key
       dependencies.fetch key.to_s do
