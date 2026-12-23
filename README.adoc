@@ -349,6 +349,8 @@ Primary[:three]  # 3
 Primary[:four]   # 4
 ----
 
+⚠️ You are not allowed to merge duplicate dependencies, by default, but you can change this behavior by using a custom register (see xref:_registers[Registers] for details).
+
 === Namespaces
 
 As hinted at earlier, you can namespace your dependencies for improved organization. Example:
@@ -577,6 +579,38 @@ class Register < Containable::Register
   private
 
   attr_reader :allowed_keys
+end
+----
+
+===== Overrider
+
+Should you not want to maintain your own custom overrider, as shown above, the following is a specialized register that knows how to override dependencies. This register supports overriding of _all_ or _specific_ dependencies. You can use as follows:
+
+*All*
+
+The following allows you to override _all_ dependencies (i.e. `one` and `two`) along with any dependencies you register later.
+
+[source,ruby]
+----
+module Container
+  extend Containable[register: Containable::Registers::Overrider]
+
+  register :one, 1
+  register :two, 2
+end
+----
+
+*Only*
+
+The following _only_ allows you to override the `two` dependency while all other dependencies will not be allowed. This is made possible by passing `only` with an array of keys to the `+.with+` method. The array of keys can be strings, symbols, or a mix thereof.
+
+[source,ruby]
+----
+module Container
+  extend Containable[register: Containable::Registers::Overrider.with(only: [:two])]
+
+  register :one, 1
+  register :two, 2
 end
 ----
 
