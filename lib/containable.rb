@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "containable/base"
 require "containable/builder"
 require "containable/register"
 require "containable/resolver"
