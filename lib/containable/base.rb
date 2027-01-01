@@ -17,7 +17,7 @@ module Containable
     end
 
     def call
-      fail NoMethodError,
+      fail AbstractMethodError,
            "`#{self.class}##{__method__} #{method(__method__).parameters}` must be implemented."
     end
 

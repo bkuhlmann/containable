@@ -39,7 +39,7 @@ RSpec.describe Containable::Base do
       expectation = proc { base.call }
 
       expect(&expectation).to raise_error(
-        NoMethodError,
+        AbstractMethodError,
         "`Containable::Base#call []` must be implemented."
       )
     end
